@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backbone Mini Shop — Products & Clients</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://underscorejs.org/underscore-min.js"></script>
+<script src="https://backbonejs.org/backbone-min.js"></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- LEFT -->
+    <div class="panel left">
+        <h2>Manage Products</h2>
+
+        <div class="flex search">
+            <input id="search" placeholder="Search products...">
+           
+        </div>
+
+        <div class="product-list" id="productList"></div>
+
+        <div class="panel form-panel">
+            <h3>Add / Edit</h3>
+            <form id="productForm">
+                <input type="hidden" id="productId">
+
+                <label>Name <input id="pname" required></label>
+                <label>Price <input id="pprice" type="number" step="0.01" required></label>
+                <label>Stock <input id="pstock" type="number" required></label>
+                <label>Description <textarea id="pdesc" rows="3"></textarea></label>
+                <label>Image <input id="pimage" type="file" accept="image/*"></label>
+
+                <div class="flex" style="margin-top:8px">
+                    <button id="saveProduct" type="submit">Save Product</button>
+                    <button id="cancelEdit" type="button" class="btn-muted">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- CENTER -->
+    <div class="panel center">
+        <h2>Store</h2>
+        <div id="storeGrid" class="store-grid"></div>
+
+        <h3>Cart</h3>
+        <div id="cartItems"></div>
+
+        <div class="flex" style="margin-top:10px">
+            <strong>Total:</strong>
+            <div class="spacer"></div>
+            <strong>₱ <span id="cartTotal">0.00</span></strong>
+        </div>
+
+        <button id="checkoutBtn" style="margin-top:10px">Checkout</button>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="panel right">
+        <h2>Clients</h2>
+        <div id="clientList" class="client-list"></div>
+
+        <h3>Add / Edit Client</h3>
+        <form id="clientForm">
+            <input type="hidden" id="clientId">
+
+            <label>Name <input id="cname" required></label>
+            <label>Card Number <input id="ccard" required></label>
+            <label>Address <textarea id="caddress" rows="2"></textarea></label>
+
+            <div class="flex" style="margin-top:8px">
+                <button type="submit">Save Client</button>
+                <button id="cancelClient" type="button" class="btn-muted">Cancel</button>
+            </div>
+        </form>
+
+        <div style="margin-top:12px">
+            <strong>Last Purchase:</strong>
+            <p id="lastPurchase" class="muted small"></p>
+        </div>
+    </div>
+
+</div>
+
+<!-- Load your Backbone app -->
+<script src="backbone.js"></script>
+
+</body>
+</html>
